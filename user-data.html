@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Data - Avikism Admin</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .menu-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            width: 40px;
+            height: 40px;
+            background: #667eea;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+
+        .menu-btn:hover {
+            background: #764ba2;
+        }
+
+        .menu-btn span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -300px;
+            width: 300px;
+            height: 100vh;
+            background: #2c3e50;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.3);
+            transition: left 0.3s ease;
+            z-index: 999;
+            padding: 80px 20px 20px 20px;
+        }
+
+        .sidebar.open {
+            left: 0;
+        }
+
+        .sidebar h2 {
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar ul li {
+            margin-bottom: 15px;
+        }
+
+        .sidebar ul li a {
+            color: #ecf0f1;
+            text-decoration: none;
+            font-size: 16px;
+            display: block;
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .sidebar ul li a:hover {
+            background: #34495e;
+        }
+
+        .logout-btn {
+            position: absolute;
+            bottom: 30px;
+            left: 20px;
+            right: 20px;
+            padding: 12px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #c0392b;
+        }
+
+        .container {
+            margin-left: 80px;
+            padding: 40px;
+            max-width: 1400px;
+        }
+
+        .header {
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            color: #2c3e50;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #7f8c8d;
+            font-size: 16px;
+        }
+
+        .content-wrapper {
+            display: flex;
+            gap: 30px;
+        }
+
+        .left-panel {
+            flex: 0 0 350px;
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .left-panel h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            color: #34495e;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            padding: 12px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #764ba2;
+        }
+
+        .right-panel {
+            flex: 1;
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .right-panel h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        table thead {
+            background: #667eea;
+            color: white;
+        }
+
+        table th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+            color: #2c3e50;
+            font-size: 14px;
+        }
+
+        table tbody tr:hover {
+            background: #f0f0f0;
+        }
+
+        .action-btn {
+            padding: 6px 12px;
+            margin-right: 5px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .edit-btn {
+            background: #3498db;
+            color: white;
+        }
+
+        .edit-btn:hover {
+            background: #2980b9;
+        }
+
+        .delete-btn {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .delete-btn:hover {
+            background: #c0392b;
+        }
+
+        .view-btn {
+            background: #27ae60;
+            color: white;
+        }
+
+        .view-btn:hover {
+            background: #229954;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            overflow-y: auto;
+        }
+
+        .modal.open {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            max-width: 600px;
+            width: 90%;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h2 {
+            color: #2c3e50;
+            margin: 0;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: #7f8c8d;
+        }
+
+        .modal-close:hover {
+            color: #2c3e50;
+        }
+
+        .modal-detail {
+            margin-bottom: 15px;
+        }
+
+        .modal-detail strong {
+            color: #2c3e50;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .modal-detail p {
+            color: #7f8c8d;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .no-users {
+            text-align: center;
+            padding: 40px;
+            color: #7f8c8d;
+        }
+
+        .success-message {
+            background: #d5f4e6;
+            color: #27ae60;
+            padding: 12px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .error-message {
+            background: #fadbd8;
+            color: #c0392b;
+            padding: 12px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Menu Button -->
+    <button class="menu-btn" onclick="toggleSidebar()">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <h2>Menu</h2>
+        <ul>
+            <li><a href="main.html">Dashboard</a></li>
+            <li><a href="main.html">Dashboard</a></li>
+            <li><a href="slideshow.html">Slide Show</a></li>
+            <li><a href="newpost.html">New Post</a></li>
+            <li><a href="books.html">Books</a></li>
+            <li><a href="research-articles.html">Research & Articles</a></li>
+            <li><a href="awards.html">Award</a></li>
+            <li><a href="avikography.html">AvikoGraphy</a></li>
+            <li><a href="videos.html">Videos</a></li>
+            <li><a href="about-author.html">About Author</a></li>
+        </ul>
+        <button class="logout-btn" onclick="logoutUser()">Logout</button>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="header">
+            <h1>Users Management</h1>
+            <p>View and manage user accounts</p>
+        </div>
+
+        <div class="content-wrapper">
+            <!-- Left Panel - Search/Filter -->
+            <div class="left-panel">
+                <h3>Search Users</h3>
+                
+                <div class="form-group">
+                    <label for="searchEmail">Search by Email:</label>
+                    <input type="email" id="searchEmail" placeholder="Enter email address">
+                </div>
+
+                <div class="form-group">
+                    <label for="searchName">Search by Name:</label>
+                    <input type="text" id="searchName" placeholder="Enter user name">
+                </div>
+
+                <button class="submit-btn" onclick="searchUsers()">Search Users</button>
+                <button class="submit-btn" style="background: #95a5a6; margin-top: 10px;" onclick="loadAllUsers()">Reset</button>
+            </div>
+
+            <!-- Right Panel - Users Table -->
+            <div class="right-panel">
+                <div class="success-message" id="successMessage"></div>
+                <div class="error-message" id="errorMessage"></div>
+                
+                <h3>All Users</h3>
+                <div class="table-container">
+                    <table id="usersTable">
+                        <thead>
+                            <tr>
+                                <th>Email</th>
+                                <th>Display Name</th>
+                                <th>Created Date</th>
+                                <th>Last Login</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <tr>
+                                <td colspan="5" class="no-users">Loading users...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for user details -->
+    <div class="modal" id="userModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>User Details</h2>
+                <button class="modal-close" onclick="closeUserModal()">&times;</button>
+            </div>
+            <div class="modal-detail">
+                <strong>Email:</strong>
+                <p id="modalEmail"></p>
+            </div>
+            <div class="modal-detail">
+                <strong>Display Name:</strong>
+                <p id="modalName"></p>
+            </div>
+            <div class="modal-detail">
+                <strong>User ID:</strong>
+                <p id="modalUserId"></p>
+            </div>
+            <div class="modal-detail">
+                <strong>Created Date:</strong>
+                <p id="modalCreatedDate"></p>
+            </div>
+            <div class="modal-detail">
+                <strong>Last Login:</strong>
+                <p id="modalLastLogin"></p>
+            </div>
+            <button class="delete-btn" onclick="deleteUser()" style="margin-top: 15px;">Delete User</button>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    
+    <!-- Firebase Config -->
+    <script src="config_firebase.js"></script>
+    
+    <script>
+        let currentUserId = null;
+        let currentUserEmail = null;
+        let allUsers = [];
+
+        // Toggle Sidebar
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('open');
+        }
+
+        // Logout Function
+        function logoutUser() {
+            auth.signOut().then(() => {
+                window.location.href = 'index.html';
+            }).catch((error) => {
+                showError('Error: ' + error.message);
+            });
+        }
+
+        // Show success message
+        function showSuccess(message) {
+            const successDiv = document.getElementById('successMessage');
+            successDiv.textContent = message;
+            successDiv.classList.add('show');
+            setTimeout(() => {
+                successDiv.classList.remove('show');
+            }, 3000);
+        }
+
+        // Show error message
+        function showError(message) {
+            const errorDiv = document.getElementById('errorMessage');
+            errorDiv.textContent = message;
+            errorDiv.classList.add('show');
+            setTimeout(() => {
+                errorDiv.classList.remove('show');
+            }, 3000);
+        }
+
+        // Check if user is logged in
+        auth.onAuthStateChanged((user) => {
+            if (!user) {
+                window.location.href = 'index.html';
+            } else {
+                loadAllUsers();
+            }
+        });
+
+        // Load all users from Firebase Authentication
+        async function loadAllUsers() {
+            const tbody = document.getElementById('usersTableBody');
+            tbody.innerHTML = '<tr><td colspan="5" class="no-users">Loading users...</td></tr>';
+
+            try {
+                // Get all users from Firestore (Users collection)
+                const querySnapshot = await db.collection('Users').get();
+
+                tbody.innerHTML = '';
+
+                if (querySnapshot.empty) {
+                    tbody.innerHTML = '<tr><td colspan="5" class="no-users">No users found.</td></tr>';
+                    allUsers = [];
+                    return;
+                }
+
+                allUsers = [];
+                querySnapshot.forEach((doc) => {
+                    const data = doc.data();
+                    allUsers.push({
+                        uid: doc.id,
+                        ...data
+                    });
+                });
+
+                displayUsers(allUsers);
+            } catch (error) {
+                console.error('Error loading users:', error);
+                showError('Error loading users: ' + error.message);
+                tbody.innerHTML = '<tr><td colspan="5" class="no-users">Error loading users</td></tr>';
+            }
+        }
+
+        // Display users in table
+        function displayUsers(users) {
+            const tbody = document.getElementById('usersTableBody');
+            tbody.innerHTML = '';
+
+            if (users.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="no-users">No users found.</td></tr>';
+                return;
+            }
+
+            users.forEach((user) => {
+                const row = document.createElement('tr');
+                const createdDate = user.createdAt ? new Date(user.createdAt.toDate()).toLocaleDateString() : 'N/A';
+                const lastLogin = user.lastLogin ? new Date(user.lastLogin.toDate()).toLocaleDateString() : 'Never';
+
+                row.innerHTML = `
+                    <td>${user.email || 'N/A'}</td>
+                    <td>${user.displayName || 'N/A'}</td>
+                    <td>${createdDate}</td>
+                    <td>${lastLogin}</td>
+                    <td>
+                        <button class="action-btn view-btn" onclick="viewUserDetails('${user.uid}')">View</button>
+                        <button class="action-btn delete-btn" onclick="confirmDeleteUser('${user.uid}')">Delete</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // View user details
+        function viewUserDetails(uid) {
+            const user = allUsers.find(u => u.uid === uid);
+            if (!user) return;
+
+            currentUserId = uid;
+            currentUserEmail = user.email;
+
+            document.getElementById('modalEmail').textContent = user.email || 'N/A';
+            document.getElementById('modalName').textContent = user.displayName || 'N/A';
+            document.getElementById('modalUserId').textContent = uid;
+            
+            const createdDate = user.createdAt ? new Date(user.createdAt.toDate()).toLocaleString() : 'N/A';
+            document.getElementById('modalCreatedDate').textContent = createdDate;
+            
+            const lastLogin = user.lastLogin ? new Date(user.lastLogin.toDate()).toLocaleString() : 'Never logged in';
+            document.getElementById('modalLastLogin').textContent = lastLogin;
+
+            document.getElementById('userModal').classList.add('open');
+        }
+
+        // Close user modal
+        function closeUserModal() {
+            document.getElementById('userModal').classList.remove('open');
+            currentUserId = null;
+            currentUserEmail = null;
+        }
+
+        // Confirm delete user
+        function confirmDeleteUser(uid) {
+            if (confirm('Are you sure you want to delete this user? This action cannot be undone.')) {
+                deleteUserById(uid);
+            }
+        }
+
+        // Delete user
+        function deleteUser() {
+            if (currentUserId) {
+                if (confirm('Are you sure you want to delete this user? This action cannot be undone.')) {
+                    deleteUserById(currentUserId);
+                }
+            }
+        }
+
+        // Delete user by ID
+        async function deleteUserById(uid) {
+            try {
+                // Delete from Firestore
+                await db.collection('Users').doc(uid).delete();
+                
+                showSuccess('User deleted successfully!');
+                closeUserModal();
+                loadAllUsers();
+            } catch (error) {
+                console.error('Error deleting user:', error);
+                showError('Error deleting user: ' + error.message);
+            }
+        }
+
+        // Search users
+        function searchUsers() {
+            const emailSearch = document.getElementById('searchEmail').value.trim().toLowerCase();
+            const nameSearch = document.getElementById('searchName').value.trim().toLowerCase();
+
+            if (!emailSearch && !nameSearch) {
+                showError('Please enter an email or name to search');
+                return;
+            }
+
+            const filteredUsers = allUsers.filter(user => {
+                const email = (user.email || '').toLowerCase();
+                const name = (user.displayName || '').toLowerCase();
+
+                if (emailSearch && !email.includes(emailSearch)) {
+                    return false;
+                }
+
+                if (nameSearch && !name.includes(nameSearch)) {
+                    return false;
+                }
+
+                return true;
+            });
+
+            displayUsers(filteredUsers);
+
+            if (filteredUsers.length === 0) {
+                showError('No users found matching your search criteria');
+            }
+        }
+
+        // Load users on page load
+        window.addEventListener('load', () => {
+            loadAllUsers();
+        });
+    </script>
+</body>
+</html>

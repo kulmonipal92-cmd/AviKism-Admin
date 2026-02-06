@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research & Articles - Avikism Admin</title>
+    <style>
+        body {
+            background: white;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .menu-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            width: 40px;
+            height: 40px;
+            background: #667eea;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+        
+        .menu-btn:hover {
+            background: #764ba2;
+        }
+        
+        .menu-btn span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+        
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -300px;
+            width: 300px;
+            height: 100vh;
+            background: #2c3e50;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.3);
+            transition: left 0.3s ease;
+            z-index: 999;
+            padding: 80px 20px 20px 20px;
+        }
+        
+        .sidebar.open {
+            left: 0;
+        }
+        
+        .sidebar h2 {
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .sidebar ul li {
+            margin-bottom: 15px;
+        }
+        
+        .sidebar ul li a {
+            color: #ecf0f1;
+            text-decoration: none;
+            font-size: 16px;
+            display: block;
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        
+        .sidebar ul li a:hover {
+            background: #34495e;
+        }
+        
+        .logout-btn {
+            position: absolute;
+            bottom: 30px;
+            left: 20px;
+            right: 20px;
+            padding: 12px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .logout-btn:hover {
+            background: #c0392b;
+        }
+        
+        .container {
+            margin-left: 80px;
+            padding: 40px;
+            max-width: 1400px;
+        }
+        
+        .header {
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            color: #2c3e50;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #7f8c8d;
+            font-size: 16px;
+        }
+        
+        .content-wrapper {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .left-panel {
+            flex: 0 0 350px;
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .left-panel h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+        
+        .file-type-selector {
+            margin-bottom: 25px;
+        }
+        
+        .file-type-selector label {
+            display: block;
+            margin-bottom: 10px;
+            color: #34495e;
+            font-weight: 500;
+        }
+        
+        .file-type-selector select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            background: white;
+            cursor: pointer;
+        }
+        
+        .file-upload {
+            margin-top: 20px;
+        }
+        
+        .file-upload input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px dashed #667eea;
+            border-radius: 5px;
+            cursor: pointer;
+            background: white;
+        }
+        
+        .upload-btn {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+        
+        .upload-btn:hover {
+            background: #764ba2;
+        }
+        
+        .right-panel {
+            flex: 1;
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .right-panel h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+        
+        .research-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            color: #34495e;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+        }
+        
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .website-links {
+            margin-top: 10px;
+        }
+        
+        .link-item {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .link-item input {
+            flex: 1;
+        }
+        
+        .add-link-btn,
+        .remove-link-btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .add-link-btn {
+            background: #27ae60;
+            color: white;
+            margin-top: 10px;
+        }
+        
+        .add-link-btn:hover {
+            background: #229954;
+        }
+        
+        .remove-link-btn {
+            background: #e74c3c;
+            color: white;
+        }
+        
+        .remove-link-btn:hover {
+            background: #c0392b;
+        }
+        
+        .submit-btn {
+            padding: 14px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+        
+        .submit-btn:hover {
+            background: #764ba2;
+        }
+        
+        .research-list {
+            margin-top: 30px;
+        }
+        
+        .research-item {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .research-item h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .research-item p {
+            color: #7f8c8d;
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        
+        .research-item .links {
+            margin-top: 10px;
+        }
+        
+        .research-item .links a {
+            color: #667eea;
+            text-decoration: none;
+            margin-right: 15px;
+            font-size: 14px;
+        }
+        
+        .research-item .links a:hover {
+            text-decoration: underline;
+        }
+        
+        .research-cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .research-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        
+        .research-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+        }
+        
+        .research-card-image {
+            width: 100%;
+            height: 200px;
+            background: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 14px;
+        }
+        
+        .research-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .research-card-content {
+            padding: 15px;
+        }
+        
+        .research-card-title {
+            color: #2c3e50;
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .research-card-category {
+            color: #667eea;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+        
+        .research-card-author {
+            color: #7f8c8d;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+        
+        .research-card-tags {
+            color: #95a5a6;
+            font-size: 12px;
+            display: -webkit-box;
+            -webkit-line-clamp: 1;
+            line-clamp: 1;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .research-card-files {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #eee;
+        }
+        
+        .file-thumbnail {
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: 5px;
+            overflow: hidden;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .file-thumbnail:hover {
+            transform: scale(1.05);
+        }
+        
+        .file-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            overflow-y: auto;
+        }
+        
+        .modal.open {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            max-width: 800px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-header h2 {
+            color: #2c3e50;
+            margin: 0;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: #7f8c8d;
+        }
+        
+        .modal-close:hover {
+            color: #2c3e50;
+        }
+        
+        .modal-image {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .modal-detail {
+            margin-bottom: 15px;
+        }
+        
+        .modal-detail strong {
+            color: #2c3e50;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .modal-detail p {
+            color: #7f8c8d;
+            margin: 0;
+            line-height: 1.6;
+        }
+        
+        .modal-links {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+        
+        .modal-links a {
+            display: inline-block;
+            color: #667eea;
+            text-decoration: none;
+            margin-right: 15px;
+            margin-bottom: 10px;
+            padding: 8px 15px;
+            border: 1px solid #667eea;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        
+        .modal-links a:hover {
+            background: #667eea;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Menu Button -->
+    <button class="menu-btn" onclick="toggleSidebar()">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <h2>Menu</h2>
+        <ul>
+            <li><a href="main.html">Dashboard</a></li>
+            <li><a href="slideshow.html">Slide Show</a></li>
+            <li><a href="newpost.html">New Post</a></li>
+            <li><a href="books.html">Books</a></li>
+            <li><a href="research-articles.html">Research & Articles</a></li>
+            <li><a href="awards.html">Award</a></li>
+            <li><a href="avikography.html">AvikoGraphy</a></li>
+            <li><a href="videos.html">Videos</a></li>
+            <li><a href="about-author.html">About Author</a></li>
+        </ul>
+        <button class="logout-btn" onclick="logoutUser()">Logout</button>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="header">
+            <h1>Research Management</h1>
+            <p>Manage and organize your academic findings and analysis reports</p>
+        </div>
+
+        <div class="content-wrapper">
+            <!-- Left Panel -->
+            <div class="left-panel">
+                <h3>Upload Files</h3>
+                
+                <div class="file-type-selector">
+                    <label for="fileType">Select File Type:</label>
+                    <select id="fileType" onchange="updateFileInput()">
+                        <option value="image">Images Only</option>
+                        <option value="pdf">PDF Only</option>
+                        <option value="both">Images and PDF</option>
+                    </select>
+                </div>
+
+                <!-- Single Image Upload -->
+                <div class="file-upload" id="imageUploadBox">
+                    <label for="fileUploadImage" style="color: #34495e; font-weight: 500; margin-bottom: 8px; display: block;">Choose Image(s):</label>
+                    <input type="file" id="fileUploadImage" accept="image/*" multiple>
+                </div>
+
+                <!-- Single PDF Upload -->
+                <div class="file-upload" id="pdfUploadBox" style="display:none;">
+                    <label for="fileUploadPdf" style="color: #34495e; font-weight: 500; margin-bottom: 8px; display: block;">Choose PDF(s):</label>
+                    <input type="file" id="fileUploadPdf" accept="application/pdf" multiple>
+                </div>
+
+                <!-- Both Uploads (shown only if both selected) -->
+                <div id="uploadedFiles" style="margin-top: 20px;">
+                    <h4 style="color: #2c3e50; font-size: 16px;">Uploaded Files:</h4>
+                    <div id="filesList" style="margin-top: 10px; color: #7f8c8d; font-size: 14px;">
+                        No files uploaded yet
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel -->
+            <div class="right-panel">
+                <h3>Research & Articles Details</h3>
+                
+                <form class="research-form" id="researchForm">
+                    <div class="form-group">
+                        <label for="researchTitle">Title:</label>
+                        <input type="text" id="researchTitle" placeholder="Enter research title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="researchAuthor">Author(s):</label>
+                        <input type="text" id="researchAuthor" placeholder="Enter author names">
+                    </div>
+                    <div class="form-group">
+                        <label for="researchCategory">Category:</label>
+                        <select id="researchCategory" required>
+                            <option value="Research Paper">Research Paper</option>
+                            <option value="Article">Article</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="researchTags">Tags:</label>
+                        <input type="text" id="researchTags" placeholder="Enter tags (comma separated)">
+                    </div>
+                    <div class="form-group">
+                        <label for="researchDescription">Description:</label>
+                        <textarea id="researchDescription" placeholder="Enter detailed description of the research or article" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        
+                    </div>
+                    <div class="form-group">
+                        <label>Website Links:</label>
+                        <div class="website-links" id="websiteLinks">
+                            <div class="link-item">
+                                <input type="text" placeholder="Website Name" class="link-name-input" style="max-width: 150px;">
+                                <input type="url" placeholder="Enter website URL" class="link-input">
+                                <button type="button" class="remove-link-btn" onclick="removeLink(this)">Remove</button>
+                            </div>
+                        </div>
+                        <button type="button" class="add-link-btn" onclick="addLink()">+ Add Another Link</button>
+                    </div>
+                    <button type="submit" class="submit-btn">Save Research</button>
+                </form>
+
+                <div class="research-list" id="researchList">
+                    <h3>Saved Research & Articles</h3>
+                    <div class="research-cards-container" id="researchCardsContainer">
+                        <!-- Research cards will be displayed here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Full Details -->
+    <div class="modal" id="detailsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle"></h2>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <img id="modalImage" class="modal-image" alt="Research" style="display:none;">
+            <div class="modal-detail">
+                <strong>Author(s):</strong>
+                <p id="modalAuthor"></p>
+            </div>
+            <div class="modal-detail">
+                <strong>Category:</strong>
+                <p id="modalCategory"></p>
+            </div>
+            <div class="modal-detail">
+                <strong>Tags:</strong>
+                <p id="modalTags"></p>
+            </div>
+            <div class="modal-detail">
+                <strong>Description:</strong>
+                <p id="modalDescription"></p>
+            </div>
+            <div class="modal-links" id="modalLinksContainer" style="display:none;">
+                <strong style="color: #2c3e50; display: block; margin-bottom: 10px;">Resources:</strong>
+                <div id="modalLinks"></div>
+            </div>
+            <div class="modal-links" id="modalFilesContainer" style="display:none;">
+                <strong style="color: #2c3e50; display: block; margin-bottom: 10px;">Uploaded Files:</strong>
+                <div id="modalFiles"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+    
+    <!-- Cloudinary JS (for direct upload) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cloudinary-core/2.11.4/cloudinary-core-shrinkwrap.min.js"></script>
+    
+    <!-- Firebase Config -->
+    <script src="config_firebase.js"></script>
+    
+    <script>
+        // Cloudinary Configuration
+        const CLOUDINARY_CLOUD_NAME = 'dvhyjrc1q';
+        const CLOUDINARY_UPLOAD_PRESET = 'Books-cover';
+
+        // Toggle Sidebar
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('open');
+        }
+        
+        // Logout Function
+        function logoutUser() {
+            auth.signOut().then(() => {
+                window.location.href = 'index.html';
+            }).catch((error) => {
+                alert('Error: ' + error.message);
+            });
+        }
+        
+        // Check if user is logged in
+        auth.onAuthStateChanged((user) => {
+            if (!user) {
+                // Redirect to login page if not logged in
+                window.location.href = 'index.html';
+            } else {
+                // Load saved research articles
+                loadSavedResearch();
+            }
+        });
+        
+        // Update file input based on file type selection
+        function updateFileInput() {
+            const fileType = document.getElementById('fileType').value;
+            const imageBox = document.getElementById('imageUploadBox');
+            const pdfBox = document.getElementById('pdfUploadBox');
+            if (fileType === 'image') {
+                imageBox.style.display = '';
+                pdfBox.style.display = 'none';
+            } else if (fileType === 'pdf') {
+                imageBox.style.display = 'none';
+                pdfBox.style.display = '';
+            } else if (fileType === 'both') {
+                imageBox.style.display = '';
+                pdfBox.style.display = '';
+            }
+        }
+
+        // Cloudinary upload function
+        async function uploadToCloudinary(file) {
+            const url = `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/auto/upload`;
+            const formData = new FormData();
+            formData.append('file', file);
+            formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
+            const response = await fetch(url, {
+                method: 'POST',
+                body: formData
+            });
+            if (!response.ok) throw new Error('Cloudinary upload failed');
+            return response.json();
+        }
+
+        // Upload file function (Cloudinary)
+        let uploadedFilesList = [];
+        async function uploadFile(type) {
+            let fileInput;
+            if (type === 'image') {
+                fileInput = document.getElementById('fileUploadImage');
+            } else if (type === 'pdf') {
+                fileInput = document.getElementById('fileUploadPdf');
+            } else {
+                return;
+            }
+            const files = fileInput.files;
+            if (files.length === 0) {
+                alert('Please select a file to upload');
+                return;
+            }
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                try {
+                    const result = await uploadToCloudinary(file);
+                    uploadedFilesList.push({
+                        name: file.name,
+                        url: result.secure_url,
+                        type: file.type
+                    });
+                    updateUploadedFilesUI();
+                } catch (err) {
+                    alert('Upload failed: ' + err.message);
+                }
+            }
+            // Show image previews if images uploaded
+            if (type === 'image') {
+                const previewList = document.getElementById('imagePreviewList');
+                if (previewList) previewList.innerHTML = '';
+                for (let i = 0; i < files.length; i++) {
+                    const file = files[i];
+                    if (file.type.startsWith('image/')) {
+                        const reader = new FileReader();
+                        reader.onload = function(e) {
+                            if (previewList) {
+                                const img = document.createElement('img');
+                                img.src = e.target.result;
+                                img.style.maxWidth = '100px';
+                                img.style.maxHeight = '100px';
+                                img.style.borderRadius = '8px';
+                                img.style.boxShadow = '0 2px 8px rgba(0,0,0,0.1)';
+                                previewList.appendChild(img);
+                            }
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                }
+            }
+            alert('File(s) uploaded to Cloudinary!');
+            fileInput.value = '';
+        }
+
+        // Update uploaded files UI
+        function updateUploadedFilesUI() {
+            const filesList = document.getElementById('filesList');
+            filesList.innerHTML = uploadedFilesList.map(file => `<div style="padding: 5px 0;">📎 <a href="${file.url}" target="_blank">${file.name}</a></div>`).join('');
+        }
+        
+        // Modal Functions
+        function openModal(data) {
+            const modal = document.getElementById('detailsModal');
+            document.getElementById('modalTitle').textContent = data.title;
+            document.getElementById('modalAuthor').textContent = data.author || 'Not specified';
+            document.getElementById('modalCategory').textContent = data.category;
+            document.getElementById('modalTags').textContent = data.tags || 'None';
+            document.getElementById('modalDescription').textContent = data.description;
+            
+            // Display image if available
+            const modalImage = document.getElementById('modalImage');
+            if (data.imageUrls && data.imageUrls.length > 0) {
+                modalImage.src = data.imageUrls[0];
+                modalImage.style.display = 'block';
+            } else {
+                modalImage.style.display = 'none';
+            }
+            
+            // Display links
+            const linksContainer = document.getElementById('modalLinksContainer');
+            const linksDiv = document.getElementById('modalLinks');
+            if (data.links && data.links.length > 0) {
+                linksDiv.innerHTML = data.links.map(link => 
+                    `<a href="${link.url}" target="_blank">🔗 ${link.name}</a>`
+                ).join('');
+                linksContainer.style.display = 'block';
+            } else {
+                linksContainer.style.display = 'none';
+            }
+            
+            // Display files
+            const filesContainer = document.getElementById('modalFilesContainer');
+            const filesDiv = document.getElementById('modalFiles');
+            if (data.files && data.files.length > 0) {
+                filesDiv.innerHTML = data.files.map(file => 
+                    `<a href="${file.url}" target="_blank">📎 ${file.name}</a>`
+                ).join('');
+                filesContainer.style.display = 'block';
+            } else {
+                filesContainer.style.display = 'none';
+            }
+            
+            modal.classList.add('open');
+        }
+        
+        function closeModal() {
+            const modal = document.getElementById('detailsModal');
+            modal.classList.remove('open');
+        }
+        
+        // Close modal when clicking outside
+        document.getElementById('detailsModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+        
+        // Load saved research from Firestore on page load
+        async function loadSavedResearch() {
+            try {
+                const querySnapshot = await db.collection('Research_Articles').orderBy('createdAt', 'desc').get();
+                const cardsContainer = document.getElementById('researchCardsContainer');
+                
+                if (querySnapshot.empty) {
+                    cardsContainer.innerHTML = '<p style="color: #7f8c8d; grid-column: 1/-1;">No research articles saved yet</p>';
+                    return;
+                }
+                
+                cardsContainer.innerHTML = '';
+                
+                querySnapshot.forEach(doc => {
+                    const data = doc.data();
+                    const card = document.createElement('div');
+                    card.className = 'research-card';
+                    
+                    let imageHTML = '<div class="research-card-image">No Image</div>';
+                    let filesGridHTML = '';
+                    
+                    if (data.imageUrls && data.imageUrls.length > 0) {
+                        imageHTML = `<div class="research-card-image"><img src="${data.imageUrls[0]}" alt="${data.title}"></div>`;
+                    } else if (data.files && data.files.length > 0) {
+                        const pdfFile = data.files.find(f => f.type && f.type.includes('pdf'));
+                        if (pdfFile) {
+                            imageHTML = `<div class="research-card-image" style="display: flex; flex-direction: column; color: #e74c3c;"><div style="font-size: 40px; margin-bottom: 10px;">📄</div><div style="font-size: 12px;">${pdfFile.name}</div></div>`;
+                        }
+                    }
+                    
+                    // Show all files if both image and pdf present
+                    if (data.files && data.files.length > 1) {
+                        filesGridHTML = '<div class="research-card-files">';
+                        data.files.forEach(file => {
+                            if (file.type.includes('image')) {
+                                filesGridHTML += `<div class="file-thumbnail"><img src="${file.url}" alt="${file.name}" title="${file.name}"></div>`;
+                            } else if (file.type.includes('pdf')) {
+                                filesGridHTML += `<div class="file-thumbnail" style="background: #ffebee; color: #e74c3c;" title="${file.name}">📄</div>`;
+                            }
+                        });
+                        filesGridHTML += '</div>';
+                    }
+                    
+                    card.innerHTML = `
+                        ${imageHTML}
+                        <div class="research-card-content">
+                            <div class="research-card-category">${data.category}</div>
+                            <div class="research-card-title">${data.title}</div>
+                            <div class="research-card-author">${data.author || 'Author not specified'}</div>
+                            <div class="research-card-tags">${data.tags ? data.tags.substring(0, 50) + (data.tags.length > 50 ? '...' : '') : 'No tags'}</div>
+                            ${filesGridHTML}
+                        </div>
+                    `;
+                    
+                    card.onclick = () => openModal(data);
+                    cardsContainer.appendChild(card);
+                });
+            } catch (err) {
+                console.error('Error loading research: ', err);
+            }
+        }
+        function addLink() {
+            const linksContainer = document.getElementById('websiteLinks');
+            const linkItem = document.createElement('div');
+            linkItem.className = 'link-item';
+            linkItem.innerHTML = `
+                <input type="text" placeholder="Website Name" class="link-name-input" style="max-width: 150px;">
+                <input type="url" placeholder="Enter website URL" class="link-input">
+                <button type="button" class="remove-link-btn" onclick="removeLink(this)">Remove</button>
+            `;
+            linksContainer.appendChild(linkItem);
+        }
+        
+        // Remove website link
+        function removeLink(button) {
+            const linksContainer = document.getElementById('websiteLinks');
+            if (linksContainer.children.length > 1) {
+                button.parentElement.remove();
+            } else {
+                alert('At least one link field is required');
+            }
+        }
+        
+        // Save research
+        document.getElementById('researchForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const title = document.getElementById('researchTitle').value;
+            const author = document.getElementById('researchAuthor').value;
+            const category = document.getElementById('researchCategory').value;
+            const tags = document.getElementById('researchTags').value;
+            const description = document.getElementById('researchDescription').value;
+            
+            // Get file type selection
+            const fileType = document.getElementById('fileType').value;
+            uploadedFilesList = [];
+            
+            // Upload files based on selected type
+            if (fileType === 'image') {
+                const imageInput = document.getElementById('fileUploadImage');
+                for (let file of imageInput.files) {
+                    try {
+                        const result = await uploadToCloudinary(file);
+                        uploadedFilesList.push({
+                            name: file.name,
+                            url: result.secure_url,
+                            type: file.type
+                        });
+                    } catch (err) {
+                        alert('Image upload failed: ' + err.message);
+                        return;
+                    }
+                }
+            } else if (fileType === 'pdf') {
+                const pdfInput = document.getElementById('fileUploadPdf');
+                for (let file of pdfInput.files) {
+                    try {
+                        const result = await uploadToCloudinary(file);
+                        uploadedFilesList.push({
+                            name: file.name,
+                            url: result.secure_url,
+                            type: file.type
+                        });
+                    } catch (err) {
+                        alert('PDF upload failed: ' + err.message);
+                        return;
+                    }
+                }
+            } else if (fileType === 'both') {
+                const imageInput = document.getElementById('fileUploadImage');
+                const pdfInput = document.getElementById('fileUploadPdf');
+                
+                for (let file of imageInput.files) {
+                    try {
+                        const result = await uploadToCloudinary(file);
+                        uploadedFilesList.push({
+                            name: file.name,
+                            url: result.secure_url,
+                            type: file.type
+                        });
+                    } catch (err) {
+                        alert('Image upload failed: ' + err.message);
+                        return;
+                    }
+                }
+                
+                for (let file of pdfInput.files) {
+                    try {
+                        const result = await uploadToCloudinary(file);
+                        uploadedFilesList.push({
+                            name: file.name,
+                            url: result.secure_url,
+                            type: file.type
+                        });
+                    } catch (err) {
+                        alert('PDF upload failed: ' + err.message);
+                        return;
+                    }
+                }
+            }
+            
+            // Get all website links and names
+            const linkInputs = document.querySelectorAll('.link-input');
+            const linkNameInputs = document.querySelectorAll('.link-name-input');
+            const links = [];
+            for (let i = 0; i < linkInputs.length; i++) {
+                if (linkInputs[i].value) {
+                    links.push({
+                        url: linkInputs[i].value,
+                        name: linkNameInputs[i].value || linkInputs[i].value
+                    });
+                }
+            }
+            // Separate image URLs
+            const imageUrls = uploadedFilesList.filter(f => f.type && f.type.startsWith('image/')).map(f => f.url);
+            // Save to Firestore in Research_Articles collection
+            db.collection('Research_Articles').add({
+                title,
+                author,
+                category,
+                tags,
+                description,
+                links,
+                files: uploadedFilesList,
+                imageUrls: imageUrls,
+                createdAt: new Date()
+            }).then(docRef => {
+                // Show in UI as a card
+                const cardsContainer = document.getElementById('researchCardsContainer');
+                if (cardsContainer) {
+                    const card = document.createElement('div');
+                    card.className = 'research-card';
+                    
+                    let imageHTML = '<div class="research-card-image">No Image</div>';
+                    let filesGridHTML = '';
+                    
+                    if (imageUrls.length > 0) {
+                        imageHTML = `<div class="research-card-image"><img src="${imageUrls[0]}" alt="${title}"></div>`;
+                    } else if (uploadedFilesList.length > 0) {
+                        const pdfFile = uploadedFilesList.find(f => f.type && f.type.includes('pdf'));
+                        if (pdfFile) {
+                            imageHTML = `<div class="research-card-image" style="display: flex; flex-direction: column; color: #e74c3c;"><div style="font-size: 40px; margin-bottom: 10px;">📄</div><div style="font-size: 12px;">${pdfFile.name}</div></div>`;
+                        }
+                    }
+                    
+                    // Show all files if both image and pdf present
+                    if (uploadedFilesList.length > 1) {
+                        filesGridHTML = '<div class="research-card-files">';
+                        uploadedFilesList.forEach(file => {
+                            if (file.type.includes('image')) {
+                                filesGridHTML += `<div class="file-thumbnail"><img src="${file.url}" alt="${file.name}" title="${file.name}"></div>`;
+                            } else if (file.type.includes('pdf')) {
+                                filesGridHTML += `<div class="file-thumbnail" style="background: #ffebee; color: #e74c3c;" title="${file.name}">📄</div>`;
+                            }
+                        });
+                        filesGridHTML += '</div>';
+                    }
+                    
+                    card.innerHTML = `
+                        ${imageHTML}
+                        <div class="research-card-content">
+                            <div class="research-card-category">${category}</div>
+                            <div class="research-card-title">${title}</div>
+                            <div class="research-card-author">${author || 'Author not specified'}</div>
+                            <div class="research-card-tags">${tags ? tags.substring(0, 50) + (tags.length > 50 ? '...' : '') : 'No tags'}</div>
+                            ${filesGridHTML}
+                        </div>
+                    `;
+                    
+                    card.onclick = () => openModal({
+                        title: title,
+                        author: author,
+                        category: category,
+                        tags: tags,
+                        description: description,
+                        links: links,
+                        files: uploadedFilesList,
+                        imageUrls: imageUrls
+                    });
+                    
+                    cardsContainer.appendChild(card);
+                }
+                // Reset form
+                const researchForm = document.getElementById('researchForm');
+                if (researchForm) researchForm.reset();
+                // Reset links to one field
+                const linksContainer = document.getElementById('websiteLinks');
+                if (linksContainer) {
+                    linksContainer.innerHTML = `
+                        <div class="link-item">
+                            <input type="text" placeholder="Website Name" class="link-name-input" style="max-width: 150px;">
+                            <input type="url" placeholder="Enter website URL" class="link-input">
+                            <button type="button" class="remove-link-btn" onclick="removeLink(this)">Remove</button>
+                        </div>
+                    `;
+                }
+                uploadedFilesList = [];
+                updateUploadedFilesUI && updateUploadedFilesUI();
+                const imagePreviewList = document.getElementById('imagePreviewList');
+                if (imagePreviewList) imagePreviewList.innerHTML = '';
+                alert('Research saved and uploaded to Firestore!');
+            }).catch(err => {
+                alert('Error saving research: ' + err.message);
+            });
+        });
+    </script>
+</body>
+</html>

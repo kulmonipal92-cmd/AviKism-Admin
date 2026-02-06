@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Author - Avikism Admin</title>
+    <style>
+        body {
+            background: white;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .menu-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            width: 40px;
+            height: 40px;
+            background: #667eea;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+        
+        .menu-btn:hover {
+            background: #764ba2;
+        }
+        
+        .menu-btn span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+        
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -300px;
+            width: 300px;
+            height: 100vh;
+            background: #2c3e50;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.3);
+            transition: left 0.3s ease;
+            z-index: 999;
+            padding: 80px 20px 20px 20px;
+        }
+        
+        .sidebar.open {
+            left: 0;
+        }
+        
+        .sidebar h2 {
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .sidebar ul li {
+            margin-bottom: 15px;
+        }
+        
+        .sidebar ul li a {
+            color: #ecf0f1;
+            text-decoration: none;
+            font-size: 16px;
+            display: block;
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        
+        .sidebar ul li a:hover {
+            background: #34495e;
+        }
+        
+        .logout-btn {
+            position: absolute;
+            bottom: 30px;
+            left: 20px;
+            right: 20px;
+            padding: 12px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .logout-btn:hover {
+            background: #c0392b;
+        }
+
+        .content {
+            padding: 80px 40px 40px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .content h1 {
+            color: #2c3e50;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .slideshow-container {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .slideshow-display {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            background: #2c3e50;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slideshow-display img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        .slideshow-display img.active {
+            display: block;
+        }
+
+        .slideshow-display .placeholder {
+            color: #ecf0f1;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        .slide-controls {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .slide-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .slide-dot.active {
+            background: #667eea;
+            width: 30px;
+            border-radius: 6px;
+        }
+
+        .slide-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.8);
+            color: #2c3e50;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            transition: all 0.3s;
+        }
+
+        .slide-arrow:hover {
+            background: rgba(102, 126, 234, 0.9);
+            color: white;
+        }
+
+        .slide-arrow.prev {
+            left: 20px;
+        }
+
+        .slide-arrow.next {
+            right: 20px;
+        }
+
+        .image-upload-section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .image-upload-section h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        .upload-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 15px;
+            max-width: 700px;
+        }
+
+        .upload-box {
+            position: relative;
+            aspect-ratio: 1;
+            border: 2px dashed #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .upload-box:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .upload-box input[type="file"] {
+            display: none;
+        }
+
+        .upload-box .upload-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: #999;
+            font-size: 14px;
+        }
+
+        .upload-box .upload-placeholder::before {
+            content: '+';
+            font-size: 48px;
+            line-height: 1;
+            margin-bottom: 10px;
+            color: #667eea;
+        }
+
+        .upload-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        .upload-box img.show {
+            display: block;
+        }
+
+        .upload-box .remove-btn {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            width: 30px;
+            height: 30px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 16px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 5;
+        }
+
+        .upload-box img.show ~ .remove-btn {
+            display: flex;
+        }
+
+        .upload-box .remove-btn:hover {
+            background: #c0392b;
+        }
+
+        .save-btn {
+            width: 100%;
+            padding: 15px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .save-btn:hover {
+            background: #764ba2;
+        }
+
+        .author-info {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 2px solid #ddd;
+        }
+
+        .author-info h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 16px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+
+        .input-group input[type="text"],
+        .input-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+
+        .input-group input[type="text"]:focus,
+        .input-group textarea:focus {
+            border-color: #667eea;
+        }
+
+        .input-group textarea {
+            min-height: 200px;
+            resize: vertical;
+        }
+
+        .char-count {
+            font-size: 12px;
+            color: #666;
+            text-align: right;
+            margin-top: 5px;
+        }
+
+        .char-count.warning {
+            color: #e74c3c;
+        }
+
+        .author-frame {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin-bottom: 40px;
+            position: relative;
+            display: none;
+        }
+
+        .author-frame.show {
+            display: block;
+        }
+
+        .author-frame .remove-frame-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 40px;
+            height: 40px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            z-index: 10;
+        }
+
+        .author-frame .remove-frame-btn:hover {
+            background: #c0392b;
+            transform: scale(1.1);
+        }
+
+        .author-frame h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 24px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .frame-images {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .frame-images img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .frame-author-name {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .frame-author-bio {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #555;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .no-data {
+            text-align: center;
+            color: #999;
+            padding: 20px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <!-- Menu Button -->
+    <button class="menu-btn" onclick="toggleSidebar()">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <h2>Menu</h2>
+        <ul>
+            <li><a href="main.html">Dashboard</a></li>
+            <li><a href="slideshow.html">Slide Show</a></li>
+            <li><a href="newpost.html">New Post</a></li>
+            <li><a href="books.html">Books</a></li>
+            <li><a href="research-articles.html">Research & Articles</a></li>
+            <li><a href="awards.html">Award</a></li>
+            <li><a href="avikography.html">AvikoGraphy</a></li>
+            <li><a href="videos.html">Videos</a></li>
+            <li><a href="about-author.html">About Author</a></li>
+
+        </ul>
+        <button class="logout-btn" onclick="logoutUser()">Logout</button>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+        <h1>About Author</h1>
+
+        <!-- Slideshow Display -->
+        <div class="slideshow-container">
+            <div class="slideshow-display" id="slideshowDisplay">
+                <div class="placeholder" id="placeholder">Select images to start slideshow</div>
+                <img id="slide1" src="" alt="Slide 1">
+                <img id="slide2" src="" alt="Slide 2">
+                <img id="slide3" src="" alt="Slide 3">
+                <img id="slide4" src="" alt="Slide 4">
+                <img id="slide5" src="" alt="Slide 5">
+                <button class="slide-arrow prev" id="prevBtn" onclick="changeSlide(-1)" style="display: none;">&#10094;</button>
+                <button class="slide-arrow next" id="nextBtn" onclick="changeSlide(1)" style="display: none;">&#10095;</button>
+                <div class="slide-controls" id="slideControls" style="display: none;">
+                    <div class="slide-dot" onclick="currentSlide(1)"></div>
+                    <div class="slide-dot" onclick="currentSlide(2)"></div>
+                    <div class="slide-dot" onclick="currentSlide(3)"></div>
+                    <div class="slide-dot" onclick="currentSlide(4)"></div>
+                    <div class="slide-dot" onclick="currentSlide(5)"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Image Upload Section -->
+        <div class="image-upload-section">
+            <h2>Upload Images (Up to 5)</h2>
+            <div class="upload-grid">
+                <div class="upload-box" onclick="document.getElementById('file1').click()">
+                    <input type="file" id="file1" accept="image/*" onchange="handleImageUpload(1, this)">
+                    <div class="upload-placeholder">Image 1</div>
+                    <img id="preview1" src="" alt="Preview 1">
+                    <button class="remove-btn" onclick="event.stopPropagation(); removeImage(1)">&times;</button>
+                </div>
+                <div class="upload-box" onclick="document.getElementById('file2').click()">
+                    <input type="file" id="file2" accept="image/*" onchange="handleImageUpload(2, this)">
+                    <div class="upload-placeholder">Image 2</div>
+                    <img id="preview2" src="" alt="Preview 2">
+                    <button class="remove-btn" onclick="event.stopPropagation(); removeImage(2)">&times;</button>
+                </div>
+                <div class="upload-box" onclick="document.getElementById('file3').click()">
+                    <input type="file" id="file3" accept="image/*" onchange="handleImageUpload(3, this)">
+                    <div class="upload-placeholder">Image 3</div>
+                    <img id="preview3" src="" alt="Preview 3">
+                    <button class="remove-btn" onclick="event.stopPropagation(); removeImage(3)">&times;</button>
+                </div>
+                <div class="upload-box" onclick="document.getElementById('file4').click()">
+                    <input type="file" id="file4" accept="image/*" onchange="handleImageUpload(4, this)">
+                    <div class="upload-placeholder">Image 4</div>
+                    <img id="preview4" src="" alt="Preview 4">
+                    <button class="remove-btn" onclick="event.stopPropagation(); removeImage(4)">&times;</button>
+                </div>
+                <div class="upload-box" onclick="document.getElementById('file5').click()">
+                    <input type="file" id="file5" accept="image/*" onchange="handleImageUpload(5, this)">
+                    <div class="upload-placeholder">Image 5</div>
+                    <img id="preview5" src="" alt="Preview 5">
+                    <button class="remove-btn" onclick="event.stopPropagation(); removeImage(5)">&times;</button>
+                </div>
+            </div>
+            
+            <!-- Author Information -->
+            <div class="author-info">
+                <h3>Author Information</h3>
+                
+                <div class="input-group">
+                    <label for="authorName">Author Name *</label>
+                    <input type="text" id="authorName" placeholder="Enter author name" maxlength="100">
+                </div>
+                
+                <div class="input-group">
+                    <label for="authorDescription">About Author *</label>
+                    <textarea id="authorDescription" placeholder="Write about the author (500-600 words recommended)" maxlength="5000" oninput="updateCharCount()"></textarea>
+                    <div class="char-count" id="charCount">0 / 5000 characters</div>
+                </div>
+            </div>
+            
+            <button class="save-btn" onclick="saveToFirebase()">Save Bio</button>
+        </div>
+
+        <!-- Author Bio Frame -->
+        <div class="author-frame" id="authorFrame">
+            <button class="remove-frame-btn" onclick="removeAuthorBio()" title="Remove Author Bio">🗑️</button>
+            <h2>Current Author Bio</h2>
+            <div class="frame-images" id="frameImages">
+                <!-- Images will be loaded here -->
+            </div>
+            <div class="frame-author-name" id="frameAuthorName">
+                <!-- Author name will be loaded here -->
+            </div>
+            <div class="frame-author-bio" id="frameAuthorBio">
+                <!-- Author bio will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Cloudinary SDK -->
+    <script src="https://upload-widget.cloudinary.com/global/all.js" type="text/javascript"></script>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+    
+    <!-- Firebase Config -->
+    <script src="config_firebase.js"></script>
+    
+    <script>
+        // Cloudinary Configuration
+        const CLOUDINARY_CLOUD_NAME = 'dvhyjrc1q';
+        const CLOUDINARY_UPLOAD_PRESET = 'Author-admin';
+
+        let slideIndex = 0;
+        let slideshowInterval;
+        let uploadedImages = {};
+
+        // Toggle Sidebar
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('open');
+        }
+        
+        // Logout Function
+        function logoutUser() {
+            auth.signOut().then(() => {
+                window.location.href = 'index.html';
+            }).catch((error) => {
+                alert('Error: ' + error.message);
+            });
+        }
+        
+        // Check if user is logged in
+        auth.onAuthStateChanged((user) => {
+            if (!user) {
+                // Redirect to login page if not logged in
+                window.location.href = 'index.html';
+            } else {
+                // Load existing images from Firebase
+                loadImagesFromFirebase();
+            }
+        });
+
+        // Handle Image Upload
+        function handleImageUpload(index, input) {
+            const file = input.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const imgData = e.target.result;
+                    uploadedImages[index] = {
+                        file: file,
+                        dataUrl: imgData
+                    };
+                    
+                    // Update preview
+                    const preview = document.getElementById('preview' + index);
+                    preview.src = imgData;
+                    preview.classList.add('show');
+                    
+                    // Update slideshow
+                    updateSlideshow();
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Remove Image
+        function removeImage(index) {
+            delete uploadedImages[index];
+            
+            // Clear preview
+            const preview = document.getElementById('preview' + index);
+            preview.src = '';
+            preview.classList.remove('show');
+            
+            // Clear file input
+            document.getElementById('file' + index).value = '';
+            
+            // Update slideshow
+            updateSlideshow();
+        }
+
+        // Update Slideshow Display
+        function updateSlideshow() {
+            const imageCount = Object.keys(uploadedImages).length;
+            
+            if (imageCount === 0) {
+                // Hide slideshow, show placeholder
+                document.getElementById('placeholder').style.display = 'block';
+                document.getElementById('slideControls').style.display = 'none';
+                document.getElementById('prevBtn').style.display = 'none';
+                document.getElementById('nextBtn').style.display = 'none';
+                stopSlideshow();
+                
+                // Hide all slides
+                for (let i = 1; i <= 5; i++) {
+                    document.getElementById('slide' + i).classList.remove('active');
+                }
+            } else {
+                // Show slideshow
+                document.getElementById('placeholder').style.display = 'none';
+                document.getElementById('slideControls').style.display = 'flex';
+                document.getElementById('prevBtn').style.display = 'flex';
+                document.getElementById('nextBtn').style.display = 'flex';
+                
+                // Update slide images
+                for (let i = 1; i <= 5; i++) {
+                    const slide = document.getElementById('slide' + i);
+                    const dot = document.querySelectorAll('.slide-dot')[i - 1];
+                    
+                    if (uploadedImages[i]) {
+                        slide.src = uploadedImages[i].dataUrl;
+                        dot.style.display = 'block';
+                    } else {
+                        slide.src = '';
+                        dot.style.display = 'none';
+                    }
+                }
+                
+                // Start slideshow
+                startSlideshow();
+            }
+        }
+
+        // Start Slideshow
+        function startSlideshow() {
+            stopSlideshow();
+            slideIndex = 0;
+            showSlide(slideIndex);
+            // Auto-scroll disabled - manual navigation only via arrows and dots
+        }
+
+        // Stop Slideshow
+        function stopSlideshow() {
+            if (slideshowInterval) {
+                clearInterval(slideshowInterval);
+            }
+        }
+
+        // Show Specific Slide
+        function showSlide(index) {
+            const slides = document.querySelectorAll('.slideshow-display img');
+            const dots = document.querySelectorAll('.slide-dot');
+            
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            if (uploadedImages[index + 1]) {
+                slides[index].classList.add('active');
+                dots[index].classList.add('active');
+            }
+        }
+
+        // Current Slide (for manual navigation)
+        function currentSlide(n) {
+            if (uploadedImages[n]) {
+                slideIndex = n - 1;
+                showSlide(slideIndex);
+            }
+        }
+
+        // Change Slide (for arrow navigation)
+        function changeSlide(direction) {
+            const validIndexes = Object.keys(uploadedImages).map(Number).sort((a, b) => a - b);
+            
+            if (validIndexes.length === 0) return;
+            
+            let currentPos = validIndexes.indexOf(slideIndex + 1);
+            
+            if (direction === 1) {
+                // Next
+                currentPos = (currentPos + 1) % validIndexes.length;
+            } else {
+                // Previous
+                currentPos = (currentPos - 1 + validIndexes.length) % validIndexes.length;
+            }
+            
+            slideIndex = validIndexes[currentPos] - 1;
+            showSlide(slideIndex);
+        }
+
+        // Update Character Count
+        function updateCharCount() {
+            const textarea = document.getElementById('authorDescription');
+            const charCount = document.getElementById('charCount');
+            const length = textarea.value.length;
+            const wordCount = textarea.value.trim().split(/\s+/).filter(word => word.length > 0).length;
+            
+            charCount.textContent = `${length} / 5000 characters (≈${wordCount} words)`;
+            
+            if (length > 4500) {
+                charCount.classList.add('warning');
+            } else {
+                charCount.classList.remove('warning');
+            }
+        }
+
+        // Save to Firebase
+        async function saveToFirebase() {
+            const imageCount = Object.keys(uploadedImages).length;
+            const authorName = document.getElementById('authorName').value.trim();
+            const authorDescription = document.getElementById('authorDescription').value.trim();
+            
+            if (imageCount === 0) {
+                alert('Please select at least one image');
+                return;
+            }
+
+            if (!authorName) {
+                alert('Please enter author name');
+                return;
+            }
+
+            if (!authorDescription) {
+                alert('Please write about the author');
+                return;
+            }
+
+            const wordCount = authorDescription.split(/\s+/).filter(word => word.length > 0).length;
+            if (wordCount < 50) {
+                alert('Please write at least 50 words about the author');
+                return;
+            }
+
+            const saveBtn = document.querySelector('.save-btn');
+            saveBtn.disabled = true;
+            saveBtn.textContent = 'Saving...';
+
+            try {
+                const imageUrls = {};
+                
+                // Upload images to Cloudinary
+                for (let index in uploadedImages) {
+                    const file = uploadedImages[index].file;
+                    if (file) {
+                        // Upload new file to Cloudinary
+                        const formData = new FormData();
+                        formData.append('file', file);
+                        formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
+
+                        const response = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, {
+                            method: 'POST',
+                            body: formData
+                        });
+
+                        const data = await response.json();
+
+                        if (!data.secure_url) {
+                            throw new Error('Image upload failed');
+                        }
+
+                        imageUrls[index] = data.secure_url;
+                    } else {
+                        // Use existing Cloudinary URL if no new file
+                        imageUrls[index] = uploadedImages[index].dataUrl;
+                    }
+                }
+
+                // Save to Firestore under "About Author" collection
+                await db.collection('About Author').doc('authorBio').set({
+                    images: imageUrls,
+                    authorName: authorName,
+                    authorDescription: authorDescription,
+                    wordCount: wordCount,
+                    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+
+                alert('Bio saved successfully!');
+                
+                // Refresh page to reset everything
+                window.location.reload();
+            } catch (error) {
+                console.error('Error saving data:', error);
+                alert('Error saving data: ' + error.message);
+                saveBtn.textContent = 'Save Bio';
+                saveBtn.disabled = false;
+            }
+        }
+
+        // Load Images from Firebase
+        async function loadImagesFromFirebase() {
+            try {
+                const doc = await db.collection('About Author').doc('authorBio').get();
+                
+                if (doc.exists) {
+                    const data = doc.data();
+                    
+                    // Only display in frame, do not load into input fields
+                    displayAuthorFrame(data);
+                } else {
+                    // Hide frame if no data
+                    document.getElementById('authorFrame').classList.remove('show');
+                }
+            } catch (error) {
+                console.error('Error loading data:', error);
+            }
+        }
+
+        // Display Author Frame
+        function displayAuthorFrame(data) {
+            const frame = document.getElementById('authorFrame');
+            const frameImages = document.getElementById('frameImages');
+            const frameAuthorName = document.getElementById('frameAuthorName');
+            const frameAuthorBio = document.getElementById('frameAuthorBio');
+            
+            // Clear previous data
+            frameImages.innerHTML = '';
+            
+            // Add images
+            const images = data.images || {};
+            const imageCount = Object.keys(images).length;
+            
+            if (imageCount > 0) {
+                for (let index in images) {
+                    const img = document.createElement('img');
+                    img.src = images[index];
+                    img.alt = 'Author Image ' + index;
+                    frameImages.appendChild(img);
+                }
+            } else {
+                frameImages.innerHTML = '<div class="no-data">No images available</div>';
+            }
+            
+            // Add author name
+            if (data.authorName) {
+                frameAuthorName.innerHTML = '<strong>Author:</strong> ' + data.authorName;
+            } else {
+                frameAuthorName.innerHTML = '<div class="no-data">No author name</div>';
+            }
+            
+            // Add author bio
+            if (data.authorDescription) {
+                frameAuthorBio.textContent = data.authorDescription;
+            } else {
+                frameAuthorBio.innerHTML = '<div class="no-data">No bio available</div>';
+            }
+            
+            // Show frame
+            frame.classList.add('show');
+        }
+
+        // Remove Author Bio
+        async function removeAuthorBio() {
+            if (!confirm('Are you sure you want to remove this author bio? This action cannot be undone.')) {
+                return;
+            }
+            
+            try {
+                // Delete from Firestore
+                await db.collection('About Author').doc('authorBio').delete();
+                
+                // Clear form
+                document.getElementById('authorName').value = '';
+                document.getElementById('authorDescription').value = '';
+                updateCharCount();
+                
+                // Clear upload section
+                for (let i = 1; i <= 5; i++) {
+                    removeImage(i);
+                }
+                
+                // Hide frame
+                document.getElementById('authorFrame').classList.remove('show');
+                
+                alert('Author bio removed successfully!');
+            } catch (error) {
+                console.error('Error removing bio:', error);
+                alert('Error removing bio: ' + error.message);
+            }
+        }
+    </script>
+</body>
+</html>

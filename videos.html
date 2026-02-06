@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Videos - Avikism Admin</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .menu-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            width: 40px;
+            height: 40px;
+            background: #667eea;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+
+        .menu-btn:hover {
+            background: #764ba2;
+        }
+
+        .menu-btn span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -300px;
+            width: 300px;
+            height: 100vh;
+            background: #2c3e50;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.3);
+            transition: left 0.3s ease;
+            z-index: 999;
+            padding: 80px 20px 20px 20px;
+        }
+
+        .sidebar.open {
+            left: 0;
+        }
+
+        .sidebar h2 {
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar ul li {
+            margin-bottom: 15px;
+        }
+
+        .sidebar ul li a {
+            color: #ecf0f1;
+            text-decoration: none;
+            font-size: 16px;
+            display: block;
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .sidebar ul li a:hover {
+            background: #34495e;
+        }
+
+        .logout-btn {
+            position: absolute;
+            bottom: 30px;
+            left: 20px;
+            right: 20px;
+            padding: 12px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #c0392b;
+        }
+
+        .container {
+            margin-left: 80px;
+            padding: 40px;
+            max-width: 1400px;
+        }
+
+        .header {
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            color: #2c3e50;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #7f8c8d;
+            font-size: 16px;
+        }
+
+        .content-wrapper {
+            display: flex;
+            gap: 30px;
+        }
+
+        .left-panel {
+            flex: 0 0 350px;
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .left-panel h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            color: #34495e;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .upload-btn {
+            padding: 12px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .upload-btn:hover {
+            background: #764ba2;
+        }
+
+        .right-panel {
+            flex: 1;
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .right-panel h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        .video-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .video-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .video-thumbnail {
+            width: 100%;
+            height: 200px;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .video-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .play-icon {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            color: #667eea;
+        }
+
+        .video-card-content {
+            padding: 15px;
+        }
+
+        .video-title {
+            color: #2c3e50;
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .video-date {
+            color: #667eea;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .video-description {
+            color: #7f8c8d;
+            font-size: 13px;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            overflow-y: auto;
+        }
+
+        .modal.open {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            max-width: 900px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h2 {
+            color: #2c3e50;
+            margin: 0;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: #7f8c8d;
+        }
+
+        .modal-close:hover {
+            color: #2c3e50;
+        }
+
+        .modal-video {
+            width: 100%;
+            height: 500px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .modal-detail {
+            margin-bottom: 15px;
+        }
+
+        .modal-detail strong {
+            color: #2c3e50;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .modal-detail p {
+            color: #7f8c8d;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .delete-btn {
+            padding: 10px 20px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 15px;
+            transition: background 0.3s;
+        }
+
+        .delete-btn:hover {
+            background: #c0392b;
+        }
+
+        .edit-btn {
+            padding: 10px 20px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 15px;
+            margin-right: 10px;
+            transition: background 0.3s;
+        }
+
+        .edit-btn:hover {
+            background: #2980b9;
+        }
+
+        #videoPreview {
+            width: 100%;
+            max-width: 300px;
+            margin-top: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+
+        #videoPreview.show {
+            display: block;
+        }
+
+        .video-upload-box {
+            width: 100%;
+            border: 3px dashed #667eea;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            background: white;
+            transition: all 0.3s;
+            margin-bottom: 20px;
+        }
+
+        .video-upload-box:hover {
+            border-color: #764ba2;
+            background: #f8f9fa;
+        }
+
+        .video-upload-box.active {
+            border-color: #27ae60;
+            background: #d5f4e6;
+        }
+
+        .upload-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .upload-text {
+            color: #34495e;
+            font-weight: 500;
+            font-size: 16px;
+        }
+
+        .upload-subtext {
+            color: #7f8c8d;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        #videoFileInput {
+            display: none;
+        }
+
+        .selected-video-info {
+            background: #e8f5e9;
+            border: 2px solid #27ae60;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .selected-video-info.show {
+            display: block;
+        }
+
+        .selected-video-info p {
+            margin: 8px 0;
+            color: #2c3e50;
+        }
+
+        .selected-video-info strong {
+            color: #27ae60;
+        }
+
+        .video-player {
+            width: 100%;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+
+        .tags-input-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            min-height: 50px;
+            background: white;
+            align-content: flex-start;
+        }
+
+        .tag-item {
+            display: inline-flex;
+            align-items: center;
+            background: #667eea;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            gap: 8px;
+        }
+
+        .tag-item .remove-tag {
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+        }
+
+        .tag-item .remove-tag:hover {
+            color: #ffcccc;
+        }
+
+        .thumbnail-upload-box {
+            width: 100%;
+            border: 3px dashed #667eea;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            background: white;
+            transition: all 0.3s;
+            margin-bottom: 15px;
+        }
+
+        .thumbnail-upload-box:hover {
+            border-color: #764ba2;
+            background: #f8f9fa;
+        }
+
+        .thumbnail-upload-box.active {
+            border-color: #27ae60;
+            background: #d5f4e6;
+        }
+
+        .thumbnail-preview {
+            margin-top: 15px;
+        }
+
+        #thumbnailFileInput {
+            display: none;
+        }
+
+        .users-section {
+            margin-bottom: 30px;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .users-header {
+            color: #2c3e50;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .users-count {
+            color: #667eea;
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+            border-left: 4px solid #667eea;
+        }
+
+        .users-list {
+            display: grid;
+            gap: 10px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .user-item {
+            background: white;
+            padding: 12px;
+            border-radius: 5px;
+            border-left: 3px solid #667eea;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .user-info {
+            flex: 1;
+        }
+
+        .user-email {
+            color: #2c3e50;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .user-name {
+            color: #7f8c8d;
+            font-size: 12px;
+            margin-top: 3px;
+        }
+
+        .user-date {
+            color: #95a5a6;
+            font-size: 11px;
+            margin-top: 3px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Menu Button -->
+    <button class="menu-btn" onclick="toggleSidebar()">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <h2>Menu</h2>
+        <ul>
+            <li><a href="main.html">Dashboard</a></li>
+            <li><a href="slideshow.html">Slide Show</a></li>
+            <li><a href="newpost.html">New Post</a></li>
+            <li><a href="books.html">Books</a></li>
+            <li><a href="research-articles.html">Research & Articles</a></li>
+            <li><a href="awards.html">Award</a></li>
+            <li><a href="avikography.html">AvikoGraphy</a></li>
+            <li><a href="videos.html">Videos</a></li>
+            <li><a href="about-author.html">About Author</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="header">
+            <h1>Videos</h1>
+            <p>Manage and showcase your video content</p>
+        </div>
+
+        <!-- Users Section -->
+        <div class="users-section">
+            <div class="users-header">Users Statistics</div>
+            <div class="users-count">Users: <span id="usersCount">0</span></div>
+            <div class="users-list" id="usersList">
+                <p style="color: #7f8c8d; text-align: center;">Loading users...</p>
+            </div>
+        </div>
+
+        <div class="content-wrapper">
+            <!-- Left Panel - Upload Form -->
+            <div class="left-panel">
+                <h3>Upload Video</h3>
+                
+                <form id="videoForm">
+                    <!-- Video File Upload Box -->
+                    <div class="video-upload-box" id="videoUploadBox" onclick="document.getElementById('videoFileInput').click()">
+                        <div class="upload-icon">📹</div>
+                        <div class="upload-text">Click to select video file</div>
+                        <div class="upload-subtext">MP4, WebM, Ogg, etc.</div>
+                    </div>
+                    <input type="file" id="videoFileInput" accept="video/*" onchange="handleVideoFile(event)">
+
+                    <!-- Selected Video Info -->
+                    <div class="selected-video-info" id="selectedVideoInfo">
+                        <p><strong>Selected Video:</strong> <span id="videoFileName"></span></p>
+                        <p><strong>Size:</strong> <span id="videoFileSize"></span></p>
+                        <video class="video-player" id="videoPreviewPlayer" controls></video>
+                    </div>
+
+                    <!-- Thumbnail Upload Box -->
+                    <div class="form-group">
+                        <label for="videoThumbnail">Video Thumbnail:</label>
+                        <div class="thumbnail-upload-box" id="thumbnailUploadBox" onclick="document.getElementById('thumbnailFileInput').click()">
+                            <div class="upload-icon">🖼️</div>
+                            <div class="upload-text">Click to select thumbnail</div>
+                            <div class="upload-subtext">JPG, PNG, etc.</div>
+                        </div>
+                        <input type="file" id="thumbnailFileInput" accept="image/*" onchange="handleThumbnailFile(event)">
+                        
+                        <!-- Thumbnail Preview -->
+                        <div class="thumbnail-preview" id="thumbnailPreview" style="display: none;">
+                            <img id="thumbnailPreviewImg" alt="Thumbnail Preview" style="width: 100%; max-width: 300px; border-radius: 8px; margin-top: 15px;">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="videoTitle">Video Title:</label>
+                        <input type="text" id="videoTitle" placeholder="Enter video title" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="videoDate">Upload Date:</label>
+                        <input type="date" id="videoDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="videoCategory">Category:</label>
+                        <select id="videoCategory" required>
+                            <option value="">Select Category</option>
+                            <option value="Inauguration">Inauguration</option>
+                            <option value="Seminars">Seminars</option>
+                            <option value="Speeches">Speeches</option>
+                            <option value="Webinars">Webinars</option>
+                            <option value="Others">Others</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="videoTags">Tags:</label>
+                        <div class="tags-input-container" id="tagsContainer"></div>
+                        <div style="display: flex; gap: 10px; margin-top: 10px;">
+                            <input type="text" id="videoTagsInput" placeholder="Enter a tag and press Enter" style="flex: 1; padding: 12px; border: 2px solid #ddd; border-radius: 5px; font-size: 14px;">
+                            <button type="button" class="upload-btn" style="padding: 12px 20px;" onclick="addVideoTag()">Add Tag</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="videoDescription">Description:</label>
+                        <textarea id="videoDescription" placeholder="Enter video description" required></textarea>
+                    </div>
+
+                    <button type="submit" class="upload-btn">Upload Video</button>
+                </form>
+            </div>
+
+            <!-- Right Panel - Display Videos -->
+            <div class="right-panel">
+                <h3>Saved Videos</h3>
+                <div class="video-container" id="videoContainer">
+                    <!-- Video cards will be displayed here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for video details -->
+    <div class="modal" id="videoModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle"></h2>
+                <button class="modal-close" onclick="closeVideoModal()">&times;</button>
+            </div>
+            <div id="modalThumbnail"></div>
+            <iframe class="modal-video" id="modalVideo" frameborder="0" allowfullscreen></iframe>
+            <div class="modal-detail">
+                <strong>Date:</strong>
+                <p id="modalDate"></p>
+            </div>
+            <div class="modal-detail">
+                <strong>Category:</strong>
+                <p id="modalCategory"></p>
+            </div>
+            <div class="modal-detail">
+                <strong>Description:</strong>
+                <p id="modalDescription"></p>
+            </div>
+            <button class="edit-btn" onclick="editVideo()">Edit</button>
+            <button class="delete-btn" onclick="deleteVideo()">Delete</button>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+    
+    <!-- Firebase Config -->
+    <script src="config_firebase.js"></script>
+    
+    <script>
+        // Cloudinary Configuration
+        const CLOUDINARY_CLOUD_NAME = 'dvhyjrc1q';
+        const CLOUDINARY_UPLOAD_PRESET = 'Books-cover';
+
+        let currentVideoId = null;
+        let currentVideoData = null;
+        let selectedVideoFile = null;
+        let selectedVideoUrl = null;
+        let selectedThumbnailFile = null;
+        let videoTags = []; // Store video tags
+
+        // Handle thumbnail file selection
+        function handleThumbnailFile(event) {
+            const file = event.target.files[0];
+            if (file) {
+                selectedThumbnailFile = file;
+
+                // Display thumbnail preview
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('thumbnailPreviewImg').src = e.target.result;
+                    document.getElementById('thumbnailPreview').style.display = 'block';
+                    document.getElementById('thumbnailUploadBox').classList.add('active');
+                };
+                reader.readAsDataURL(file);
+
+                console.log('Thumbnail selected:', file.name);
+            }
+        }
+
+        // Add video tag
+        function addVideoTag() {
+            const tagsInput = document.getElementById('videoTagsInput');
+            const tag = tagsInput.value.trim();
+            
+            if (tag && !videoTags.includes(tag)) {
+                videoTags.push(tag);
+                renderVideoTags();
+                tagsInput.value = '';
+            }
+        }
+
+        // Remove video tag
+        function removeVideoTag(index) {
+            videoTags.splice(index, 1);
+            renderVideoTags();
+        }
+
+        // Render video tags
+        function renderVideoTags() {
+            const container = document.getElementById('tagsContainer');
+            container.innerHTML = '';
+            
+            videoTags.forEach((tag, index) => {
+                const tagElement = document.createElement('div');
+                tagElement.className = 'tag-item';
+                tagElement.innerHTML = `
+                    <span>${tag}</span>
+                    <span class="remove-tag" onclick="removeVideoTag(${index})">&times;</span>
+                `;
+                container.appendChild(tagElement);
+            });
+        }
+
+        // Handle Enter key for tags input
+        document.addEventListener('DOMContentLoaded', function() {
+            const tagsInput = document.getElementById('videoTagsInput');
+            if (tagsInput) {
+                tagsInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        addVideoTag();
+                    }
+                });
+            }
+        });
+
+        // Handle video file selection
+        function handleVideoFile(event) {
+            const file = event.target.files[0];
+            if (file) {
+                selectedVideoFile = file;
+
+                // Format file size
+                const fileSizeInMB = (file.size / (1024 * 1024)).toFixed(2);
+
+                // Display selected video info
+                document.getElementById('videoFileName').textContent = file.name;
+                document.getElementById('videoFileSize').textContent = fileSizeInMB + ' MB';
+                
+                // Create video preview
+                const videoUrl = URL.createObjectURL(file);
+                selectedVideoUrl = videoUrl;
+                const videoPlayer = document.getElementById('videoPreviewPlayer');
+                videoPlayer.src = videoUrl;
+
+                // Show selected video info
+                document.getElementById('selectedVideoInfo').classList.add('show');
+                document.getElementById('videoUploadBox').classList.add('active');
+
+                console.log('Video selected:', file.name, file.size, 'bytes');
+            }
+        }
+
+        // Toggle Sidebar
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('open');
+        }
+
+        // Logout Function
+        function logoutUser() {
+            auth.signOut().then(() => {
+                window.location.href = 'index.html';
+            }).catch((error) => {
+                alert('Error: ' + error.message);
+            });
+        }
+
+        // Check if user is logged in
+        auth.onAuthStateChanged((user) => {
+            if (!user) {
+                window.location.href = 'index.html';
+            } else {
+                loadVideos();
+                loadUsersData();
+            }
+        });
+
+        // Handle form submission
+        document.getElementById('videoForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const user = auth.currentUser;
+            if (!user) {
+                alert('User not logged in');
+                return;
+            }
+
+            // Check if video file is selected
+            if (!selectedVideoFile) {
+                alert('Please select a video file!');
+                return;
+            }
+
+            const title = document.getElementById('videoTitle').value.trim();
+            const date = document.getElementById('videoDate').value.trim();
+            const category = document.getElementById('videoCategory').value.trim();
+            const description = document.getElementById('videoDescription').value.trim();
+
+            if (!title || !date || !category || !description) {
+                alert('Please fill all required fields!');
+                return;
+            }
+
+            try {
+                // Show loading message
+                alert('Uploading video to Cloudinary...');
+
+                // Upload video to Cloudinary
+                const formData = new FormData();
+                formData.append('file', selectedVideoFile);
+                formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
+
+                const response = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/video/upload`, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!response.ok) {
+                    throw new Error(`Upload failed with status ${response.status}`);
+                }
+
+                const result = await response.json();
+                
+                if (!result.secure_url) {
+                    throw new Error('No URL returned from Cloudinary');
+                }
+
+                const downloadUrl = result.secure_url;
+                console.log('Video uploaded successfully:', downloadUrl);
+
+                // Upload thumbnail to Cloudinary if selected
+                let thumbnailUrl = '';
+                if (selectedThumbnailFile) {
+                    const thumbnailFormData = new FormData();
+                    thumbnailFormData.append('file', selectedThumbnailFile);
+                    thumbnailFormData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
+
+                    const thumbnailResponse = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, {
+                        method: 'POST',
+                        body: thumbnailFormData
+                    });
+
+                    if (thumbnailResponse.ok) {
+                        const thumbnailResult = await thumbnailResponse.json();
+                        if (thumbnailResult.secure_url) {
+                            thumbnailUrl = thumbnailResult.secure_url;
+                            console.log('Thumbnail uploaded successfully:', thumbnailUrl);
+                        }
+                    }
+                }
+
+                // Save video metadata to Firestore
+                const videoData = {
+                    title: title,
+                    date: date,
+                    category: category,
+                    description: description,
+                    tags: videoTags,
+                    videoUrl: downloadUrl,
+                    thumbnailUrl: thumbnailUrl,
+                    videoFileName: selectedVideoFile.name,
+                    videoFileSize: selectedVideoFile.size,
+                    userId: user.uid,
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                };
+
+                const docRef = await db.collection('Videos').add(videoData);
+                alert('Video and thumbnail uploaded and saved successfully!');
+                console.log('Document added with ID:', docRef.id);
+                
+                // Reset form and file
+                document.getElementById('videoForm').reset();
+                selectedVideoFile = null;
+                selectedVideoUrl = null;
+                selectedThumbnailFile = null;
+                videoTags = [];
+                renderVideoTags();
+                document.getElementById('selectedVideoInfo').classList.remove('show');
+                document.getElementById('videoUploadBox').classList.remove('active');
+                document.getElementById('thumbnailPreview').style.display = 'none';
+                document.getElementById('thumbnailUploadBox').classList.remove('active');
+                
+                // Reload videos
+                loadVideos();
+            } catch (error) {
+                console.error('Error uploading video:', error);
+                alert('Error uploading video: ' + error.message);
+            }
+        });
+
+        // Load users data from Firebase
+        async function loadUsersData() {
+            try {
+                const querySnapshot = await db.collection('Users').get();
+                const users = [];
+
+                querySnapshot.forEach((doc) => {
+                    const data = doc.data();
+                    users.push({
+                        uid: doc.id,
+                        email: data.email || 'N/A',
+                        displayName: data.displayName || 'No Name',
+                        createdAt: data.createdAt
+                    });
+                });
+
+                // Update user count
+                document.getElementById('usersCount').textContent = users.length;
+
+                // Display users
+                const usersList = document.getElementById('usersList');
+                usersList.innerHTML = '';
+
+                if (users.length === 0) {
+                    usersList.innerHTML = '<p style="color: #7f8c8d; text-align: center;">No users yet</p>';
+                    return;
+                }
+
+                users.forEach((user) => {
+                    const createdDate = user.createdAt ? new Date(user.createdAt.toDate()).toLocaleDateString() : 'N/A';
+                    const userItem = document.createElement('div');
+                    userItem.className = 'user-item';
+                    userItem.innerHTML = `
+                        <div class="user-info">
+                            <div class="user-email">${user.email}</div>
+                            <div class="user-name">${user.displayName}</div>
+                            <div class="user-date">Created: ${createdDate}</div>
+                        </div>
+                    `;
+                    usersList.appendChild(userItem);
+                });
+            } catch (error) {
+                console.error('Error loading users:', error);
+                document.getElementById('usersList').innerHTML = '<p style="color: #e74c3c;">Error loading users</p>';
+            }
+        }
+
+        // Load videos from Firebase
+        async function loadVideos() {
+            const container = document.getElementById('videoContainer');
+            container.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: #7f8c8d;">Loading...</p>';
+
+            try {
+                // Get all videos from Videos collection
+                const querySnapshot = await db.collection('Videos').get();
+
+                container.innerHTML = '';
+
+                if (querySnapshot.empty) {
+                    container.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: #7f8c8d;">No videos yet. Upload your first video!</p>';
+                    return;
+                }
+
+                // Convert docs to array and sort
+                const videos = [];
+                querySnapshot.forEach((doc) => {
+                    const data = doc.data();
+                    videos.push({
+                        id: doc.id,
+                        ...data
+                    });
+                });
+
+                // Sort by createdAt in descending order
+                videos.sort((a, b) => {
+                    const dateA = a.createdAt?.toDate ? a.createdAt.toDate() : new Date(0);
+                    const dateB = b.createdAt?.toDate ? b.createdAt.toDate() : new Date(0);
+                    return dateB - dateA;
+                });
+
+                // Display videos
+                videos.forEach((data) => {
+                    const card = document.createElement('div');
+                    card.className = 'video-card';
+                    
+                    const backgroundStyle = data.thumbnailUrl 
+                        ? `background-image: url('${data.thumbnailUrl}'); background-size: cover; background-position: center;`
+                        : `background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);`;
+                    
+                    card.innerHTML = `
+                        <div class="video-thumbnail" style="${backgroundStyle}">
+                            <div class="play-icon">▶</div>
+                        </div>
+                        <div class="video-card-content">
+                            <div class="video-title">${data.title}</div>
+                            <div class="video-date">${data.date}</div>
+                            <div class="video-description">${data.description}</div>
+                        </div>
+                    `;
+                    card.onclick = () => openVideoModal(data);
+                    container.appendChild(card);
+                });
+            } catch (error) {
+                console.error('Error loading videos:', error);
+                const container = document.getElementById('videoContainer');
+                container.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: #e74c3c;">Error: ' + error.message + '</p>';
+            }
+        }
+
+        // Open video modal
+        function openVideoModal(data) {
+            currentVideoId = data.id;
+            currentVideoData = data;
+
+            document.getElementById('modalTitle').textContent = data.title;
+            document.getElementById('modalVideo').src = data.videoUrl || '';
+            document.getElementById('modalDate').textContent = data.date;
+            document.getElementById('modalCategory').textContent = data.category;
+            document.getElementById('modalDescription').textContent = data.description;
+            
+            // Display thumbnail if available
+            const thumbnailContainer = document.getElementById('modalThumbnail');
+            if (data.thumbnailUrl) {
+                thumbnailContainer.innerHTML = `<img src="${data.thumbnailUrl}" alt="Video Thumbnail" style="width: 100%; height: auto; border-radius: 8px; margin-bottom: 15px;">`;
+            } else {
+                thumbnailContainer.innerHTML = '';
+            }
+            
+            document.getElementById('videoModal').classList.add('open');
+        }
+
+        // Close video modal
+        function closeVideoModal() {
+            document.getElementById('videoModal').classList.remove('open');
+            document.getElementById('modalVideo').src = '';
+            currentVideoId = null;
+            currentVideoData = null;
+        }
+
+        // Delete video
+        async function deleteVideo() {
+            if (!currentVideoId) return;
+
+            if (confirm('Are you sure you want to delete this video?')) {
+                try {
+                    await db.collection('Videos').doc(currentVideoId).delete();
+                    alert('Video deleted successfully!');
+                    closeVideoModal();
+                    loadVideos();
+                } catch (error) {
+                    console.error('Error deleting video:', error);
+                    alert('Error deleting video: ' + error.message);
+                }
+            }
+        }
+
+        // Edit video (placeholder - can be expanded)
+        function editVideo() {
+            if (!currentVideoData) return;
+
+            document.getElementById('videoTitle').value = currentVideoData.title;
+            document.getElementById('videoDate').value = currentVideoData.date;
+            document.getElementById('videoCategory').value = currentVideoData.category;
+            document.getElementById('videoDescription').value = currentVideoData.description;
+
+            // Scroll to form
+            document.querySelector('.left-panel').scrollIntoView({ behavior: 'smooth' });
+            
+            closeVideoModal();
+            alert('Form updated. Make changes and submit to save.');
+        }
+
+        // Load videos on page load
+        window.addEventListener('load', () => {
+            loadVideos();
+        });
+    </script>
+</body>
+</html>
